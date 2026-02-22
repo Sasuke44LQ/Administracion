@@ -208,3 +208,24 @@ Creado como una aplicación de ejemplo para administración de usuarios.
 ---
 
 ¿Preguntas o problemas? Revisa los logs de la consola para más información sobre errores.
+
+## 📢 Despliegue en GitHub Pages (sitio estático)
+
+Este repositorio incluye una versión estática preparada para GitHub Pages en la carpeta `docs/`.
+
+- Nota importante: GitHub Pages únicamente sirve contenido estático. Las rutas de la API (`/api/usuarios`, subida de fotos, base de datos SQLite, etc.) NO funcionarán en GitHub Pages. Para que la funcionalidad completa funcione necesitas desplegar `server.js` en un servidor (Heroku, Vercel, Azure, VPS, etc.) o crear una API separada.
+
+Pasos rápidos para publicar desde la carpeta `docs/`:
+
+1. Empuja tus cambios al repositorio remoto en GitHub.
+2. Ve a la página del repositorio en GitHub → `Settings` → `Pages`.
+3. En `Source` selecciona `Branch: main` (o la rama principal que uses) y en la opción de carpeta selecciona `/docs`.
+4. Guarda los cambios; pocos minutos después tu sitio estará disponible en `https://<tu-usuario>.github.io/<tu-repo>/`.
+
+Alternativa (automatizar con npm): puedes usar el paquete `gh-pages` para publicar en la rama `gh-pages`. Eso requiere agregar dependencias y scripts en `package.json`.
+
+Modo demo incluido:
+- El frontend en `docs/` detecta si la API no responde y entra en un "modo demo" usando `localStorage`.
+- Esto permite probar creación/edición/eliminación de usuarios localmente en el navegador cuando no hay backend.
+
+Si quieres que te prepare un flujo de despliegue automático (GitHub Actions) o que configure `gh-pages` en `package.json`, dime y lo añado.

@@ -1,0 +1,49 @@
+/* Copia de style.css para la carpeta docs */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-color: #6366f1;
+  --secondary-color: #ec4899;
+  --danger-color: #ef4444;
+  --warning-color: #f97316;
+  --dark-color: #1f2937;
+  --light-color: #f3f4f6;
+  --border-color: #e5e7eb;
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.2);
+  --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --blur: 20px;
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.25);
+  --glass-border-light: rgba(255, 255, 255, 0.35);
+}
+
+/* Estilos principales (resumidos) */
+body { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; background: linear-gradient(-45deg, #1a3a2e 0%, #2d5a4a 20%, #4a7c65 45%, #6ba885 70%, #9bb89d 90%, #b8d4b8 100%); background-attachment: fixed; background-size: 200% 200%; animation: gradientShift 25s ease infinite; color: var(--dark-color); min-height: 100vh; padding: 15px; position: relative; overflow-x: hidden; }
+.container { max-width: 900px; margin: 0 auto; background: var(--glass-bg); backdrop-filter: blur(var(--blur)) saturate(188%) brightness(1.04); border: 2px solid var(--glass-border-light); border-radius: 20px; overflow: hidden; box-shadow: 0 25px 70px 0 rgba(26, 58, 46, 0.3), 0 0 100px rgba(26, 58, 46, 0.12), inset 0 0 25px rgba(255, 255, 255, 0.55); transition: var(--transition); position: relative; z-index: 10; }
+.header { background: linear-gradient(135deg, #2d5a4a 0%, #4a7c65 50%, #6ba885 100%); color: white; padding: 28px 20px; text-align: center; position: relative; overflow: hidden; box-shadow: inset 0 -1px 20px rgba(0, 0, 0, 0.1); }
+.main-content { padding: 22px; }
+.content-blocks { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; grid-template-areas: "form search" "users users"; }
+.block { background: var(--glass-bg); padding: 18px; border-radius: 15px; border: 1.5px solid var(--glass-border-light); box-shadow: 0 8px 32px 0 rgba(26, 58, 46, 0.15); transition: var(--transition); }
+.block-form { grid-area: form; }
+.block-search { grid-area: search; }
+.block-users { grid-area: users; }
+.usuario-form { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 0; }
+.form-group { display: flex; flex-direction: column; }
+.form-group label { margin-bottom: 5px; font-weight: 650; color: #2d5a4a; font-size: 0.82rem; display: block; text-transform: uppercase; letter-spacing: 0.4px; }
+.form-group input { padding: 11px 14px; border: 1.5px solid rgba(74, 124, 101, 0.28); border-radius: 11px; font-size: 0.9rem; transition: var(--transition); background: rgba(255, 255, 255, 0.78); }
+.form-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 10px; }
+#buscar { width: 100%; padding: 11px 14px; border: 1.5px solid rgba(74, 124, 101, 0.28); border-radius: 11px; font-size: 0.9rem; }
+.usuarios-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.usuario-card { display: flex; gap: 12px; align-items: center; padding: 10px; border-radius: 10px; border: 1px solid rgba(0,0,0,0.04); background: rgba(255,255,255,0.7); }
+.usuario-foto img { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; }
+.usuario-nombre { font-weight: 700; color: #1a3a2e; }
+.btn { padding: 8px 10px; border-radius: 8px; border: none; cursor: pointer; }
+.btn-primary { background: var(--primary-color); color: white; }
+.btn-secondary { background: #e2e8f0; }
+.btn-danger { background: var(--danger-color); color: white; }
+.loading { text-align: center; padding: 20px; }
