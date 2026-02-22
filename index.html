@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Administración de Usuarios</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>👥 Administración de Usuarios</h1>
+      <p>Gestiona tus usuarios de forma fácil y segura</p>
+    </header>
+
+    <main class="main-content">
+      <div class="content-blocks">
+        <!-- Bloque 1: Formulario -->
+        <section class="block block-form">
+          <h2>➕ Nuevo Usuario</h2>
+          <form id="usuarioForm" class="usuario-form">
+            <input type="hidden" id="usuarioId">
+            
+            <div class="form-group">
+              <label for="nombre">Nombre *</label>
+              <input type="text" id="nombre" placeholder="Ej: Juan Pérez" required>
+            </div>
+
+            <div class="form-group">
+              <label for="identificacion">ID *</label>
+              <input type="text" id="identificacion" placeholder="Ej: 123456789" required>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" placeholder="Ej: juan@example.com">
+            </div>
+
+            <div class="form-group">
+              <label for="telefono">Teléfono</label>
+              <input type="tel" id="telefono" placeholder="Ej: +34 600 000 000">
+            </div>
+
+            <div class="form-group">
+              <label for="fotoPerfil">Foto</label>
+              <input type="file" id="fotoPerfil" accept="image/*">
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">✨ Guardar</button>
+              <button type="reset" class="btn btn-secondary" id="btnLimpiar">🔄 Limpiar</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Bloque 2: Búsqueda -->
+        <section class="block block-search">
+          <h2>🔍 Buscar</h2>
+          <input type="text" id="buscar" placeholder="Buscar por nombre o ID...">
+        </section>
+
+        <!-- Bloque 3: Usuarios -->
+        <section class="block block-users">
+          <h2>👥 Lista de Usuarios</h2>
+          <div id="usuariosGrid" class="usuarios-grid">
+            <div class="loading">Cargando usuarios...</div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Modal para confirmación de eliminación -->
+    <div id="modalConfirm" class="modal">
+      <div class="modal-content">
+        <h3>Confirmar Eliminación</h3>
+        <p>¿Estás seguro de que deseas eliminar este usuario?</p>
+        <div class="modal-actions">
+          <button id="btnConfirmarEliminar" class="btn btn-danger">🗑️ Eliminar</button>
+          <button id="btnCancelarEliminar" class="btn btn-secondary">❌ Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal para ver detalles del usuario -->
+    <div id="modalDetalles" class="modal">
+      <div class="modal-content modal-large">
+        <button class="btn-close" id="btnCerrarModal">&times;</button>
+        <div id="detallesContenido"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

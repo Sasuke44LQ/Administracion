@@ -1,0 +1,14 @@
+node_modules/
+usuarios.db
+public/uploads/*
+!public/uploads/.gitkeep
+.env
+.DS_Store
+*.log
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+dist/
+build/
